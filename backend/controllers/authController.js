@@ -41,25 +41,30 @@ exports.studentRegister = async (req, res) => {
   const full_name = str(b.full_name);
   const father_name = str(b.father_name);
   const email = lower(b.email);
-  const phone = str(b.phone);
-  const gender = str(b.gender);
-  const cnic = str(b.cnic);
+  const phone = str(b.phone || b.mobile_no);
+  const gender = str(b.gender) || 'Male';
   const dob = str(b.dob);
   const department = str(b.department);
   const semester = str(b.semester);
   const registration_no = str(b.registration_no);
-  const home_address = str(b.home_address);
+  const home_address = str(b.home_address || b.present_address);
+  const blood_group = str(b.blood_group);
+  const hostel_name = str(b.hostel_name) || 'FAQIR IPI HOUSE';
+  const admission_date = str(b.admission_date || b.joining_date);
+  const session = str(b.session);
+  const emergency_name = str(b.emergency_name);
+  const emergency_relation = str(b.emergency_relation);
+  const emergency_contact = str(b.emergency_contact);
+  const emergency_address = str(b.emergency_address);
   const password = typeof b.password === 'string' ? b.password : '';
 
-  if (!full_name || !email || !password || !cnic || !registration_no || !gender || !semester)
+  if (!full_name || !email || !password || !registration_no || !semester)
     return fail(res, 'All required fields must be filled.');
   if (password.length < 6)
     return fail(res, 'Password must be at least 6 characters.');
 
   if (await Student.findOne({ email }).select('_id'))
     return fail(res, 'Email already registered.');
-  if (await Student.findOne({ cnic }).collation(CI).select('_id'))
-    return fail(res, 'CNIC already registered.');
   if (await Student.findOne({ registration_no }).collation(CI).select('_id'))
     return fail(res, 'Registration number already exists.');
 
@@ -67,14 +72,31 @@ exports.studentRegister = async (req, res) => {
   if (photo.error) return fail(res, photo.error);
 
   try {
-    await Student.create({
-      full_name, father_name, email, phone, gender, cnic, dob, department, semester,
-      registration_no, home_address,
+    const studentData = {
+      full_name,
+      father_name,
+      email,
+      phone,
+      gender,
+      dob,
+      department,
+      semester,
+      registration_no,
+      home_address,
+      blood_group,
+      hostel_name,
+      admission_date,
+      session,
+      emergency_name,
+      emergency_relation,
+      emergency_contact,
+      emergency_address,
       profile_photo: photo.path,
       password: await bcrypt.hash(password, 10),
-      joining_date: todayStr(),
+      joining_date: admission_date || todayStr(),
       status: 'Active'
-    });
+    };
+    await Student.create(studentData);
   } catch (err) {
     return fail(res, 'Registration failed: ' + err.message);
   }
@@ -92,8 +114,7 @@ exports.facultyRegister = async (req, res) => {
   const father_name = str(b.father_name);
   const email = lower(b.email);
   const phone = str(b.phone);
-  const gender = str(b.gender);
-  const cnic = str(b.cnic);
+  const gender = str(b.gender) || 'Male';
   const dob = str(b.dob);
   const designation = str(b.designation);
   const department = str(b.department);
@@ -102,13 +123,15 @@ exports.facultyRegister = async (req, res) => {
   const home_address = str(b.home_address);
   const password = typeof b.password === 'string' ? b.password : '';
 
-  if (!full_name || !email || !password || !employee_id || !gender)
+  if (!full_name || !email || !password || !employee_id)
     return fail(res, 'All required fields must be filled.');
   if (password.length < 6)
     return fail(res, 'Password must be at least 6 characters.');
 
   if (await Faculty.findOne({ email }).select('_id'))
     return fail(res, 'Email already registered.');
+  if (cnic && await Faculty.findOne({ cnic }).collation(CI).select('_id'))
+    return fail(res, 'CNIC already registered.');
   if (await Faculty.findOne({ employee_id }).collation(CI).select('_id'))
     return fail(res, 'Employee ID already registered.');
 
@@ -116,14 +139,16 @@ exports.facultyRegister = async (req, res) => {
   if (photo.error) return fail(res, photo.error);
 
   try {
-    await Faculty.create({
-      full_name, father_name, email, phone, gender, cnic, dob, designation, department,
+    const facultyData = {
+      full_name, father_name, email, phone, gender, dob, designation, department,
       employee_id, qualification, home_address,
       profile_photo: photo.path,
       password: await bcrypt.hash(password, 10),
       joining_date: todayStr(),
       status: 'Active'
-    });
+    };
+    if (cnic) facultyData.cnic = cnic;
+    await Faculty.create(facultyData);
   } catch (err) {
     return fail(res, 'Registration failed: ' + err.message);
   }

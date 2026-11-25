@@ -1,45 +1,529 @@
 /* ============================================
    FATA University Hostel - Register Page CSS
+   Matching Official PDF: Hostel Registration Form
    ============================================ */
 
 .tab-switcher {
   display: flex;
-  gap: 10px;
-  margin-bottom: 10px;
-  margin-top: 10px;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 24px;
 }
 
-body {
-  background: var(--light-gray);
-  min-height: 100vh;
+.tab-switcher .btn {
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
 }
-
 
 .register-wrapper {
-  max-width: 760px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 0 20px 60px;
+  padding: 0 16px 60px;
 }
 
-.register-card {
-  background: var(--white);
-  border-radius: 20px;
-  box-shadow: var(--shadow-md);
+/* Official Document Card */
+.official-doc-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
   overflow: hidden;
+  margin-bottom: 30px;
 }
 
-.register-card-header {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  padding: 24px 30px;
-  color: var(--white);
+/* Document Header (Letterhead style) */
+.doc-header {
+  padding: 30px 36px 16px;
+  background: #ffffff;
+  border-bottom: none;
+}
+
+.doc-header-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
 }
 
-.register-card-header .icon {
-  width: 46px;
-  height: 46px;
+.doc-logo {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.doc-header-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.doc-univ-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.doc-univ-sub {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 4px 0 2px;
+}
+
+.doc-univ-office {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary, #326a33);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 2px 0 0;
+}
+
+/* Double black rule like the PDF */
+.doc-double-divider {
+  border-top: 3.5px solid #111827;
+  border-bottom: 1.5px solid #111827;
+  height: 6px;
+  margin: 16px 0 18px;
+}
+
+.doc-title-row {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.doc-form-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* Card Body */
+.doc-card-body {
+  padding: 0 36px 36px;
+}
+
+/* Section Header */
+.doc-section-header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  color: var(--primary, #326a33);
+  border-bottom: 2px solid var(--primary, #326a33);
+  padding-bottom: 6px;
+  margin-top: 26px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.doc-section-header.blue-style {
+  color: #2b6cb0;
+  border-bottom-color: #2b6cb0;
+}
+
+.doc-section-title-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Top Applicant section with photo box */
+.applicant-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 24px;
+  align-items: start;
+}
+
+.applicant-left-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+/* Picture is mandatory box */
+.photo-mandatory-box {
+  width: 155px;
+  height: 185px;
+  border: 2px solid #111827;
+  border-radius: 4px;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.photo-mandatory-box.has-photo {
+  border-color: var(--primary, #326a33);
+  padding: 0;
+}
+
+.photo-mandatory-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-mandatory-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+  height: 100%;
+  width: 100%;
+}
+
+.photo-mandatory-placeholder .photo-icon {
+  font-size: 2.2rem;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.photo-mandatory-placeholder .mandatory-text {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+  text-transform: capitalize;
+}
+
+.photo-mandatory-placeholder .sub-hint {
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.photo-change-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(17, 24, 39, 0.75);
+  color: #ffffff;
+  padding: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.photo-change-overlay:hover {
+  background: rgba(17, 24, 39, 0.95);
+}
+
+.photo-upload-btn-label {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* General Form Grid */
+.doc-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.doc-form-grid .full-width,
+.applicant-left-fields .full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-star {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #111827;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary, #326a33);
+  box-shadow: 0 0 0 3px rgba(50, 106, 51, 0.15);
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+/* Declaration Box */
+.declaration-container {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid var(--primary, #326a33);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 18px 0;
+}
+
+.declaration-text {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: #1f2937;
+  margin-bottom: 14px;
+}
+
+.declaration-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.declaration-checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--primary, #326a33);
+}
+
+.declaration-checkbox-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.declaration-date-row {
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 14px;
+}
+
+.declaration-sign-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 14px;
+}
+
+/* For Office Use Only Box */
+.office-use-box {
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  padding: 20px 24px;
+  background: #f8fafc;
+  margin-top: 26px;
+  position: relative;
+}
+
+.office-use-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.office-use-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.office-use-badge {
+  font-size: 0.75rem;
+  background: #e2e8f0;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.office-use-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.office-field-item {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.office-field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.office-field-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 2px;
+}
+
+.office-note {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 10px;
+  font-style: italic;
+  text-align: right;
+}
+
+/* Buttons / Actions */
+.form-actions-bar {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn-submit-registration {
+  flex: 2;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--primary, #326a33), #4a8c4b);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(50, 106, 51, 0.25);
+}
+
+.btn-submit-registration:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(50, 106, 51, 0.35);
+}
+
+.btn-submit-registration:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-print-form {
+  flex: 1;
+  padding: 14px 20px;
+  background: #ffffff;
+  color: #374151;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-print-form:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  color: #111827;
+}
+
+.login-prompt {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.92rem;
+  color: #6b7280;
+}
+
+.login-prompt a {
+  color: var(--primary, #326a33);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* Faculty Card Header override for faculty theme */
+.faculty-card-header {
+  background: linear-gradient(135deg, #937C3D, #b89d5a);
+  padding: 24px 30px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.faculty-card-header .icon {
+  width: 48px;
+  height: 48px;
   background: rgba(255, 255, 255, 0.2);
   border-radius: 12px;
   display: flex;
@@ -48,174 +532,155 @@ body {
   font-size: 1.3rem;
 }
 
-.register-card-header h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-
-.register-card-header p {
-  font-size: 0.85rem;
-  opacity: 0.85;
-}
-
-.register-card-body {
-  padding: 30px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 20px;
-}
-
-.form-grid .full-width {
-  grid-column: 1 / -1;
-}
-
-.section-divider {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 10px 0 6px;
-  color: var(--primary);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.section-divider::after {
-  content: '';
-  flex: 1;
-  height: 1.5px;
-  background: rgba(50, 106, 51, 0.2);
-}
-
-.photo-upload {
-  grid-column: 1 / -1;
-  background: var(--light-gray);
-  border-radius: var(--radius);
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 6px;
-}
-
-.photo-preview {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--primary);
-}
-
-.photo-upload label {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.photo-upload .upload-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  background: var(--primary);
-  color: var(--white);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: var(--transition);
-  margin-top: 8px;
-}
-
-.photo-upload .upload-btn:hover {
-  background: var(--primary-dark);
-}
-
-.register-submit {
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: var(--white);
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-top: 10px;
-}
-
-.register-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(50, 106, 51, 0.35);
-}
-
-.login-prompt {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.login-prompt a {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.login-prompt a:hover {
-  color: var(--primary-dark);
-}
-
-@media (max-width: 600px) {
-  .register-wrapper {
-    padding: 0 12px 40px;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .doc-header {
+    padding: 24px 18px 14px;
   }
 
-  .register-card-header {
-    padding: 16px 16px;
-    gap: 10px;
+  .doc-card-body {
+    padding: 0 18px 24px;
   }
 
-  .register-card-header .icon {
-    width: 38px;
-    height: 38px;
-    font-size: 1.1rem;
+  .doc-univ-title {
+    font-size: 1.3rem;
   }
 
-  .register-card-header h3 {
-    font-size: 1.05rem;
+  .doc-univ-sub {
+    font-size: 0.8rem;
   }
 
-  .register-card-body {
-    padding: 20px 14px;
+  .doc-univ-office {
+    font-size: 0.92rem;
   }
 
-  .form-grid {
+  .doc-logo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .applicant-top-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .photo-mandatory-box {
+    width: 140px;
+    height: 170px;
+    margin: 0 auto 10px;
+  }
+
+  .doc-form-grid,
+  .applicant-left-fields {
     grid-template-columns: 1fr;
   }
 
-  .form-grid .full-width {
-    grid-column: 1;
+  .declaration-sign-grid,
+  .office-use-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions-bar {
+    flex-direction: column;
   }
 }
 
-.site-footer {
-  background: #1C2331;
-  padding: 16px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.82rem;
-  margin-top: 20px;
-}
+/* ============================================
+   PRINT STYLES: Matches the physical official PDF
+   ============================================ */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
 
-.site-footer a {
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-}
+  /* Hide navigation, footer, tab buttons, submit action bar */
+  .navbar,
+  .site-footer,
+  .tab-switcher,
+  .form-actions-bar,
+  .login-prompt,
+  .photo-change-overlay,
+  .account-security-section,
+  .btn-print-form,
+  .alert {
+    display: none !important;
+  }
 
-.site-footer a:hover {
-  text-decoration: underline;
+  .register-wrapper {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .official-doc-card {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .doc-header {
+    padding: 10px 0 0 !important;
+  }
+
+  .doc-card-body {
+    padding: 0 !important;
+  }
+
+  .doc-double-divider {
+    border-top: 3px solid #000000 !important;
+    border-bottom: 1.5px solid #000000 !important;
+  }
+
+  .doc-form-title {
+    text-decoration: underline !important;
+    font-size: 15pt !important;
+  }
+
+  .doc-section-header {
+    color: #000000 !important;
+    border-bottom: 1.5px solid #000000 !important;
+    font-size: 12pt !important;
+    margin-top: 14px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .form-control {
+    border: none !important;
+    border-bottom: 1px solid #000000 !important;
+    border-radius: 0 !important;
+    padding: 3px 0 !important;
+    background: transparent !important;
+    font-size: 10.5pt !important;
+    color: #000000 !important;
+  }
+
+  .photo-mandatory-box {
+    border: 2px solid #000000 !important;
+    width: 130px !important;
+    height: 155px !important;
+    background: transparent !important;
+  }
+
+  .declaration-container {
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    padding: 10px !important;
+  }
+
+  .office-use-box {
+    border: 1.5px solid #000000 !important;
+    background: transparent !important;
+  }
+
+  .office-field-item {
+    border: none !important;
+    border-bottom: 1px solid #000000 !important;
+    padding: 2px 0 !important;
+  }
+
+  .office-use-badge {
+    display: none !important;
+  }
 }
