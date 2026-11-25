@@ -9,7 +9,6 @@ const facultySchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, trim: true, lowercase: true, maxlength: 150 },
     phone: { type: String, required: true, trim: true, maxlength: 20 },
     gender: { type: String, default: 'Male', enum: ['Male', 'Female'] },
-    cnic: { type: String, default: '', trim: true, maxlength: 20 },
     dob: { type: String, required: true }, // 'YYYY-MM-DD'
     designation: { type: String, required: true, trim: true, maxlength: 100 },
     department: { type: String, required: true, trim: true, maxlength: 200 },

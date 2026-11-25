@@ -1,7 +1,7 @@
 // #sec-settings (profile management, password, account info)
 import { useEffect, useState } from 'react';
 import { api, toFormData } from '../../api';
-import { compressImage } from '../../helpers';
+import { compressImage, shortDepartment } from '../../helpers';
 import PasswordInput from '../PasswordInput';
 
 const SEMESTERS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'].map(s => `${s} Semester`);
@@ -13,6 +13,7 @@ export default function Settings({ faculty, notify, onPhotoUpdated }) {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [email, setEmail] = useState('');
+  const [department, setDepartment] = useState('');
   const [semester, setSemester] = useState('');
   const [settingsAlert, setSettingsAlert] = useState(null);
 
@@ -30,6 +31,7 @@ export default function Settings({ faculty, notify, onPhotoUpdated }) {
       setPhone(p.phone || '');
       setAddress(p.home_address || '');
       setEmail(p.email || '');
+      setDepartment(p.department || '');
       if (!faculty) setSemester(p.semester || '');
     })();
   }, [faculty]);
@@ -95,13 +97,26 @@ export default function Settings({ faculty, notify, onPhotoUpdated }) {
             <div className="form-group"><label>Phone Number</label><input type="tel" className="form-control" id="settingsPhone" placeholder="03XX-XXXXXXX" value={phone} onChange={e => setPhone(e.target.value)} /></div>
             <div className="form-group"><label>Residential Address</label><textarea className="form-control" id="settingsAddress" rows="2" value={address} onChange={e => setAddress(e.target.value)}></textarea></div>
             {!faculty && (
-              <div className="form-group">
-                <label>Semester</label>
-                <select className="form-control" id="settingsSemester" value={semester} onChange={e => setSemester(e.target.value)}>
-                  <option value="">Select Semester</option>
-                  {SEMESTERS.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
-              </div>
+              <>
+                <div className="form-group">
+                  <label>Department</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="settingsDept"
+                    value={shortDepartment(department) || '—'}
+                    readOnly
+                    style={{ background: 'var(--light-gray)', cursor: 'default' }}
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Semester</label>
+                  <select className="form-control" id="settingsSemester" value={semester} onChange={e => setSemester(e.target.value)}>
+                    <option value="">Select Semester</option>
+                    {SEMESTERS.map(s => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </div>
+              </>
             )}
             <button className="btn btn-primary btn-block" onClick={updateSettings}><i className="fas fa-save"></i> Update Profile Details</button>
           </div>

@@ -1,7 +1,7 @@
 // #sec-students (Students & Faculty Management with Room Assignments)
 import { useEffect, useState } from 'react';
 import { api, uploadUrl } from '../../api';
-import { openTableReport } from '../../helpers';
+import { openTableReport, shortDepartment } from '../../helpers';
 import { Badge, Loading, NoData, genderBadge, roleBadge } from './common';
 
 export default function UsersSection({ refreshDashboard }) {
@@ -42,7 +42,6 @@ export default function UsersSection({ refreshDashboard }) {
       (u.full_name || '').toLowerCase().includes(q) ||
       (u.email || '').toLowerCase().includes(q) ||
       (u.phone || '').toLowerCase().includes(q) ||
-      (u.cnic || '').toLowerCase().includes(q) ||
       (u.registration_no || '').toLowerCase().includes(q) ||
       (u.employee_id || '').toLowerCase().includes(q) ||
       (u.assigned_room || '').toLowerCase().includes(q);
@@ -78,7 +77,6 @@ export default function UsersSection({ refreshDashboard }) {
         'Name',
         'Role',
         'Reg / Emp ID',
-        'CNIC',
         'Department',
         'Assigned Room & Hostel',
         'Phone',
@@ -90,8 +88,7 @@ export default function UsersSection({ refreshDashboard }) {
         u.full_name,
         u.user_role || (role === 'faculty' ? 'Faculty' : 'Student'),
         u.registration_no || u.employee_id || '—',
-        u.cnic || '—',
-        u.department + (u.semester ? ` (${u.semester})` : u.designation ? ` (${u.designation})` : ''),
+        shortDepartment(u.department) + (u.semester ? ` (${u.semester})` : u.designation ? ` (${u.designation})` : ''),
         u.assigned_room || 'Not Assigned',
         u.phone,
         u.email,
@@ -113,9 +110,8 @@ export default function UsersSection({ refreshDashboard }) {
         ['Role', userRole],
         ['Assigned Room', u.assigned_room || 'Not Assigned'],
         ['Father Name', u.father_name || '—'],
-        ['CNIC Number', u.cnic || '—'],
         ['Registration / Employee ID', u.registration_no || u.employee_id || '—'],
-        ['Department', u.department || '—'],
+        ['Department', shortDepartment(u.department) || '—'],
         ['Semester / Designation', u.semester || u.designation || '—'],
         ['Qualification', u.qualification || '—'],
         ['Phone Number', u.phone || '—'],
@@ -437,13 +433,6 @@ export default function UsersSection({ refreshDashboard }) {
 
                 <div>
                   <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: 2 }}>
-                    CNIC NUMBER
-                  </label>
-                  <div style={{ fontWeight: 600 }}>{selectedUser.cnic || '—'}</div>
-                </div>
-
-                <div>
-                  <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: 2 }}>
                     {selectedUser.employee_id ? 'EMPLOYEE ID' : 'REGISTRATION NO'}
                   </label>
                   <div style={{ fontWeight: 600 }}>
@@ -455,7 +444,7 @@ export default function UsersSection({ refreshDashboard }) {
                   <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, display: 'block', marginBottom: 2 }}>
                     DEPARTMENT
                   </label>
-                  <div style={{ fontWeight: 600 }}>{selectedUser.department || '—'}</div>
+                  <div style={{ fontWeight: 600 }}>{shortDepartment(selectedUser.department) || '—'}</div>
                 </div>
 
                 {selectedUser.semester && (

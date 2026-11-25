@@ -443,7 +443,8 @@ textarea.form-control {
 }
 
 .btn-submit-registration {
-  flex: 2;
+  width: 100%;
+  flex: 1;
   padding: 14px 24px;
   background: linear-gradient(135deg, var(--primary, #326a33), #4a8c4b);
   color: #ffffff;
@@ -509,6 +510,27 @@ textarea.form-control {
 
 .login-prompt a:hover {
   text-decoration: underline;
+}
+
+/* Student Card Header */
+.student-card-header {
+  background: linear-gradient(135deg, var(--primary, #326a33), #4a8c4b);
+  padding: 24px 30px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.student-card-header .icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
 }
 
 /* Faculty Card Header override for faculty theme */

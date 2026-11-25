@@ -35,13 +35,55 @@ async function currentAssignment(uid, role) {
   return app && app.room_id ? app : null;
 }
 
+function shortDepartment(dept) {
+  if (!dept) return '';
+  const d = String(dept).trim();
+  const map = {
+    'BSCS - Bachelors Study of Computer Science [Dept of Computer Science]': 'BS Computer Science',
+    'BBA - Bachelor of Business Administration (Honours) [Dept of Management Sciences]': 'BBA',
+    'B.Ed (1.5) - Bachelor of Education 1.5 years [Dept of Education]': 'B.Ed (1.5 Years)',
+    'BS - Bachelor Studies in Electronics [Dept of Electronics]': 'BS Electronics',
+    'BS - Bachelor Studies in English [Dept of English]': 'BS English',
+    'BS - Bachelor Studies in Geology [Dept of Geology]': 'BS Geology',
+    'BS - Bachelor Studies in Mathematics [Dept of Mathematics]': 'BS Mathematics',
+    'BS - Bachelor Studies in Microbiology [Dept of Microbiology]': 'BS Microbiology',
+    'BS - Bachelor Studies in Physics [Dept of Physics]': 'BS Physics',
+    'BS - Bachelor Studies in Political Sciences [Dept of Political Science]': 'BS Political Science',
+    'BS - Bachelor Studies in Psychology [Dept of Sociology]': 'BS Psychology',
+    'BS - Bachelor Studies in Sociology [Dept of Sociology]': 'BS Sociology',
+    'M.Phil - Master of Philosophy (MPhil) Management Sciences [Dept of Management Sciences]': 'M.Phil Management Sciences',
+    'Ph.D - Doctor of Philosophy (PhD) Management Sciences [Dept of Management Sciences]': 'PhD Management Sciences',
+    'M.Phil - Master of Philosophy (MPhil) English Linguistics [Dept of English]': 'M.Phil English Linguistics',
+    'M.Phil - Master of Philosophy (MPhil) Geology [Dept of Geology]': 'M.Phil Geology'
+  };
+  if (map[d]) return map[d];
+  if (/^BSCS/i.test(d)) return 'BS Computer Science';
+  if (/^BBA/i.test(d)) return 'BBA';
+  if (/^B\.Ed/i.test(d)) return 'B.Ed (1.5 Years)';
+  if (/^BS\s*-\s*Bachelor Studies in\s+([A-Za-z\s]+?)(?:\s*\[.*\])?$/i.test(d)) {
+    const match = d.match(/^BS\s*-\s*Bachelor Studies in\s+([A-Za-z\s]+?)(?:\s*\[.*\])?$/i);
+    if (match && match[1]) return `BS ${match[1].trim()}`;
+  }
+  if (/^M\.Phil.*?in\s+([A-Za-z\s]+?)(?:\s*\[.*\])?$/i.test(d)) {
+    const match = d.match(/^M\.Phil.*?in\s+([A-Za-z\s]+?)(?:\s*\[.*\])?$/i);
+    if (match && match[1]) return `M.Phil ${match[1].trim()}`;
+  }
+  if (/^Ph\.?D.*?in\s+([A-Za-z\s]+?)(?:\s*\[.*\])?$/i.test(d)) {
+    const match = d.match(/^Ph\.?D.*?in\s+([A-Za-z\s]+?)(?:\s*\[.*\])?$/i);
+    if (match && match[1]) return `PhD ${match[1].trim()}`;
+  }
+  return d.replace(/\s*\[Dept(?:\.|\s+of)?.*?\]/i, '').replace(/Bachelor Studies in\s*/i, 'BS ').trim();
+}
+
 // ============================================
 // GET PROFILE   GET /api/user/profile
 // ============================================
 exports.getProfile = async (req, res) => {
   const user = await modelForRole(req.role).findById(req.uid);
   if (!user) return fail(res, 'User not found.');
-  ok(res, { profile: user, user, role: req.role });
+  const profile = user.toJSON();
+  if (profile.department) profile.department = shortDepartment(profile.department);
+  ok(res, { profile, user: profile, role: req.role });
 };
 
 // ============================================
@@ -469,6 +511,7 @@ exports.getIdCardData = async (req, res) => {
   profile.hostel_name = app ? app.room_id.hostel_name : 'Not Assigned';
   profile.booking_duration = (app && app.booking_duration) || '\u2014';
   profile.role = req.role;
+  if (profile.department) profile.department = shortDepartment(profile.department);
 
   ok(res, { profile, user: profile });
 };

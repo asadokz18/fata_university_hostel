@@ -1,7 +1,7 @@
 // #sec-profile
 import { useEffect, useState } from 'react';
 import { api, uploadUrl } from '../../api';
-import { initialsOf } from '../../helpers';
+import { initialsOf, shortDepartment } from '../../helpers';
 
 export default function ProfileView({ faculty }) {
   const [p, setP] = useState(null);
@@ -21,7 +21,7 @@ export default function ProfileView({ faculty }) {
     ['Date of Birth', p.dob]
   ] : [
     ['Full Name', p.full_name], ['Father Name', p.father_name], ['Email', p.email], ['Phone', p.phone],
-    ['Gender', p.gender], ['Department', p.department], ['Semester', p.semester],
+    ['Gender', p.gender], ['Department', shortDepartment(p.department)], ['Semester', p.semester],
     ['Reg. No', p.registration_no || p.employee_id], ['Home Address', p.home_address]
   ];
 

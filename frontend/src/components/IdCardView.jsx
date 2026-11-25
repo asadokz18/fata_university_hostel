@@ -1,7 +1,7 @@
 // student/student_id_card.html + faculty/faculty_id_card.html (+ their JS)
 import { useEffect, useRef, useState } from 'react';
 import { api, uploadUrl } from '../api';
-import { loadScript, QR_SCRIPT } from '../helpers';
+import { loadScript, QR_SCRIPT, shortDepartment } from '../helpers';
 
 // dd Mon yyyy
 const formatDate = str => {
@@ -117,7 +117,7 @@ export default function IdCardView({ faculty }) {
     const el = qrRef.current;
     const qrData = JSON.stringify(faculty
       ? { name: u.full_name, id: u.employee_id, dept: u.department || u.designation, hostel: u.hostel_name, room: u.room_no, phone: u.phone }
-      : { name: u.full_name, id: u.registration_no, dept: u.department, hostel: u.hostel_name, room: u.room_no, phone: u.phone });
+      : { name: u.full_name, id: u.registration_no, dept: shortDepartment(u.department), hostel: u.hostel_name, room: u.room_no, phone: u.phone });
     loadScript(QR_SCRIPT).then(() => {
       el.innerHTML = '';
       // eslint-disable-next-line no-undef
@@ -158,7 +158,7 @@ export default function IdCardView({ faculty }) {
             <img id="cardPhoto" src={photo} alt="Photo" className="photo-circle" />
             <div className="card-name">
               <h2 id="cardName">{u.full_name || '—'}</h2>
-              <p id="cardDept">{faculty ? (u.designation || 'Faculty Member') : (u.department || 'Student')}</p>
+              <p id="cardDept">{faculty ? (u.designation || 'Faculty Member') : (shortDepartment(u.department) || 'Student')}</p>
             </div>
             <div className="card-details">
               <Row id="cardFather" label="F/Name :">{u.father_name || '—'}</Row>
@@ -190,7 +190,7 @@ export default function IdCardView({ faculty }) {
             <BackRow id="backName" label={`${roleName} :`}>{u.full_name || '—'}</BackRow>
             <BackRow id="backRegNo" label={faculty ? 'Employee ID :' : 'Registration No :'}>{(faculty ? u.employee_id : u.registration_no) || '—'}</BackRow>
             {faculty && <BackRow id="backQual" label="Qualification :">{u.qualification || '—'}</BackRow>}
-            <BackRow id="backDept" label="Dept :">{(faculty ? (u.department || u.designation) : u.department) || '—'}</BackRow>
+            <BackRow id="backDept" label="Dept :">{(faculty ? (u.department || u.designation) : shortDepartment(u.department)) || '—'}</BackRow>
             {!faculty && <BackRow id="backSemester" label="Semester :">{u.semester || '—'}</BackRow>}
             <BackRow id="backContact" label="Contact :">{u.phone || '—'}</BackRow>
             <BackRow id="backDob" label="DOB :">{formatDate(u.dob)}</BackRow>

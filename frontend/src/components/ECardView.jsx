@@ -1,7 +1,7 @@
 // student/student_ecard.html + faculty/faculty_ecard.html (+ their JS)
 import { useEffect, useRef, useState } from 'react';
 import { api, uploadUrl } from '../api';
-import { loadScript, QR_SCRIPT } from '../helpers';
+import { loadScript, QR_SCRIPT, shortDepartment } from '../helpers';
 
 // DD/MM/YYYY
 const formatDate = dateStr => {
@@ -133,7 +133,7 @@ export default function ECardView({ faculty }) {
               </div>
               <div className="ecard-name">
                 <h2 id="cardName">{u.full_name || '—'}</h2>
-                <p id="cardDept">{u.department || roleName}</p>
+                <p id="cardDept">{faculty ? (u.designation || 'Faculty Member') : (shortDepartment(u.department) || roleName)}</p>
               </div>
 
               <div className="ecard-details">
@@ -147,7 +147,7 @@ export default function ECardView({ faculty }) {
                 ) : (
                   <>
                     <Box label="Registration No" id="cardRegNo">{u.registration_no || '—'}</Box>
-                    <Box label="Hostel Hostel" id="cardHostel">{u.hostel_name || '—'}</Box>
+                    <Box label="Hostel Name" id="cardHostel">{u.hostel_name || '—'}</Box>
                     <Box label="Room No" id="cardRoom">{u.room_no || '—'}</Box>
                     <Box label="Semester" id="cardSemester">{u.semester || '—'}</Box>
                   </>
@@ -183,7 +183,7 @@ export default function ECardView({ faculty }) {
 
               <div className="ecard-details" style={{ gridTemplateColumns: '1fr', gap: 8, borderTop: 'none', padding: 0 }}>
                 {backBox('Father Name:', 'backFather', u.father_name || '—')}
-                {faculty ? backBox('Qualification:', 'backQual', u.qualification || '—') : backBox('CNIC No:', 'backCnic', u.cnic || '—')}
+                {faculty ? backBox('Qualification:', 'backQual', u.qualification || '—') : backBox('Department:', 'backDept', shortDepartment(u.department) || '—')}
                 {backBox('Contact No:', 'backPhone', u.phone || '—')}
               </div>
               <div className="back-notice-box">

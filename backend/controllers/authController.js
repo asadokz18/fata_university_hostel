@@ -130,8 +130,6 @@ exports.facultyRegister = async (req, res) => {
 
   if (await Faculty.findOne({ email }).select('_id'))
     return fail(res, 'Email already registered.');
-  if (cnic && await Faculty.findOne({ cnic }).collation(CI).select('_id'))
-    return fail(res, 'CNIC already registered.');
   if (await Faculty.findOne({ employee_id }).collation(CI).select('_id'))
     return fail(res, 'Employee ID already registered.');
 
@@ -147,7 +145,6 @@ exports.facultyRegister = async (req, res) => {
       joining_date: todayStr(),
       status: 'Active'
     };
-    if (cnic) facultyData.cnic = cnic;
     await Faculty.create(facultyData);
   } catch (err) {
     return fail(res, 'Registration failed: ' + err.message);

@@ -14,27 +14,27 @@ const ACADEMIC_PROGRAMS = [
   {
     group: 'Undergraduate Programs',
     items: [
-      'BBA - Bachelor of Business Administration (Honours) [Dept of Management Sciences]',
-      'BSCS - Bachelors Study of Computer Science [Dept of Computer Science]',
-      'BS - Bachelor Studies in Electronics [Dept of Electronics]',
-      'BS - Bachelor Studies in English [Dept of English]',
-      'BS - Bachelor Studies in Geology [Dept of Geology]',
-      'BS - Bachelor Studies in Mathematics [Dept of Mathematics]',
-      'BS - Bachelor Studies in Microbiology [Dept of Microbiology]',
-      'BS - Bachelor Studies in Physics [Dept of Physics]',
-      'BS - Bachelor Studies in Political Sciences [Dept of Political Science]',
-      'BS - Bachelor Studies in Psychology [Dept of Sociology]',
-      'BS - Bachelor Studies in Sociology [Dept of Sociology]',
-      'B.Ed (1.5) - Bachelor of Education 1.5 years [Dept of Education]'
+      'BS Computer Science',
+      'BBA',
+      'BS Electronics',
+      'BS English',
+      'BS Geology',
+      'BS Mathematics',
+      'BS Microbiology',
+      'BS Physics',
+      'BS Political Science',
+      'BS Psychology',
+      'BS Sociology',
+      'B.Ed (1.5 Years)'
     ]
   },
   {
     group: 'Postgraduate Programs',
     items: [
-      'M.Phil - Master of Philosophy (MPhil) Management Sciences [Dept of Management Sciences]',
-      'Ph.D - Doctor of Philosophy (PhD) Management Sciences [Dept of Management Sciences]',
-      'M.Phil - Master of Philosophy (MPhil) English Linguistics [Dept of English]',
-      'M.Phil - Master of Philosophy (MPhil) Geology [Dept of Geology]'
+      'M.Phil Management Sciences',
+      'PhD Management Sciences',
+      'M.Phil English Linguistics',
+      'M.Phil Geology'
     ]
   }
 ];
@@ -237,42 +237,22 @@ function StudentHostelForm() {
     }
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
 
   return (
     <div id="studentForm">
       <div className="official-doc-card">
-        {/* PDF University Header / Letterhead */}
-        <div className="doc-header">
-          <div className="doc-header-top">
-            <img src="/assets/images/logo.png" alt="FATA University Emblem" className="doc-logo" />
-            <div className="doc-header-text">
-              <h1 className="doc-univ-title">FATA UNIVERSITY</h1>
-              <div className="doc-univ-sub">DARRA ADAM KHEL, FR KOHAT</div>
-              <div className="doc-univ-office">OFFICE OF PROVOST</div>
-            </div>
-          </div>
-
-          <div className="doc-double-divider"></div>
-
-          <div className="doc-title-row">
-            <h2 className="doc-form-title">Hostel Registration Form</h2>
+        <div className="student-card-header">
+          <div className="icon"><i className="fas fa-user-graduate"></i></div>
+          <div>
+            <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>Student Hostel Registration</h3>
+            <p style={{ margin: '3px 0 0', opacity: 0.9, fontSize: '0.88rem' }}>Register your student residence account</p>
           </div>
         </div>
 
-        <div className="doc-card-body">
+        <div className="doc-card-body" style={{ paddingTop: '24px' }}>
           <form id="studentHostelRegForm" onSubmit={handleSubmit}>
             <span id="regAlertAnchor"></span>
             <AlertBox alert={alert} />
-
-            {/* Top Row: Applicant Information Header & Picture is mandatory Box */}
-            <div className="doc-section-header">
-              <div className="doc-section-title-text">
-                <i className="fas fa-user-circle"></i> Applicant Information
-              </div>
-            </div>
 
             <div className="applicant-top-grid">
               {/* Left Column: Personal info inputs */}
@@ -619,43 +599,13 @@ function StudentHostelForm() {
               </div>
             </div>
 
-            {/* Section 6: For Office Use Only (Matches PDF) */}
-            <div className="office-use-box">
-              <div className="office-use-header">
-                <div className="office-use-title">
-                  <i className="fas fa-stamp"></i> For Office Use Only
-                </div>
-                <span className="office-use-badge">Official Administration</span>
-              </div>
-
-              <div className="office-use-grid">
-                <div className="office-field-item">
-                  <span className="office-field-label">Hostel Allotted</span>
-                  <div className="office-field-value">{form.hostel_name || 'FAQIR IPI HOUSE'}</div>
-                </div>
-
-                <div className="office-field-item">
-                  <span className="office-field-label">Room No</span>
-                  <div className="office-field-value">Pending Allotment</div>
-                </div>
-
-                <div className="office-field-item">
-                  <span className="office-field-label">Provost's Signature</span>
-                  <div className="office-field-value">Pending Provost Verification</div>
-                </div>
-              </div>
-
-              <div className="office-note">
-                * Note: Room assignment and official seal will be authorized by the Office of Provost upon admission review.
-              </div>
-            </div>
-
             {/* Form Actions */}
             <div className="form-actions-bar">
               <button
                 type="submit"
                 id="studentSubmitBtn"
                 className="btn-submit-registration"
+                style={{ width: '100%' }}
                 disabled={busy}
               >
                 {busy ? (
@@ -663,15 +613,6 @@ function StudentHostelForm() {
                 ) : (
                   <><i className="fas fa-check-circle"></i> Submit Hostel Registration</>
                 )}
-              </button>
-
-              <button
-                type="button"
-                className="btn-print-form"
-                onClick={handlePrint}
-                title="Print or Save Form as PDF"
-              >
-                <i className="fas fa-print"></i> Print / Save PDF Form
               </button>
             </div>
           </form>
