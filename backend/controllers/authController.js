@@ -26,11 +26,15 @@ const sendTemplate = (to, tpl) => sendHostelEmail(to, tpl.subject, tpl.html);
 
 // Handles the optional profile_photo upload shared by both register endpoints
 // returns { error } or { path }
-function storeProfilePhoto(file, prefix) {
+async function storeProfilePhoto(file, prefix) {
   if (!hasFile(file)) return { path: '' };
   if (!PHOTO_EXT.includes(extOf(file.originalname))) return { error: 'Invalid photo format.' };
   if (file.size > 2 * 1024 * 1024) return { error: 'Image too large. Max size is 2MB.' };
-  return { path: `data:${file.mimetype || 'image/jpeg'};base64,${file.buffer.toString('base64')}` };
+  try {
+    return { path: await saveUpload(file, `profiles/${prefix}`, `${prefix}_${Date.now()}.${extOf(file.originalname)}`) };
+  } catch (err) {
+    return { error: 'Photo upload failed. Please try again.' };
+  }
 }
 
 // ============================================
@@ -68,7 +72,7 @@ exports.studentRegister = async (req, res) => {
   if (await Student.findOne({ registration_no }).collation(CI).select('_id'))
     return fail(res, 'Registration number already exists.');
 
-  const photo = storeProfilePhoto(req.file, 'student');
+  const photo = await storeProfilePhoto(req.file, 'student');
   if (photo.error) return fail(res, photo.error);
 
   try {
@@ -133,7 +137,7 @@ exports.facultyRegister = async (req, res) => {
   if (await Faculty.findOne({ employee_id }).collation(CI).select('_id'))
     return fail(res, 'Employee ID already registered.');
 
-  const photo = storeProfilePhoto(req.file, 'faculty');
+  const photo = await storeProfilePhoto(req.file, 'faculty');
   if (photo.error) return fail(res, photo.error);
 
   try {

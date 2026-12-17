@@ -106,7 +106,11 @@ exports.updateProfile = async (req, res) => {
     if (!['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'jfif'].includes(ext))
       return fail(res, 'Invalid image format.');
     if (req.file.size > 2 * 1024 * 1024) return fail(res, 'Image too large. Max size is 2MB.');
-    update.profile_photo = `data:${req.file.mimetype || 'image/jpeg'};base64,${req.file.buffer.toString('base64')}`;
+    try {
+      update.profile_photo = await saveUpload(req.file, 'profiles/users', `user_${req.uid}.${ext}`);
+    } catch (err) {
+      return fail(res, 'Photo upload failed. Please try again.');
+    }
   }
 
   try {
@@ -393,7 +397,7 @@ exports.submitFeePayment = async (req, res) => {
 
   let path;
   try {
-    path = saveUpload(req.file, 'payments', `payment_${fee_id}_${ts()}.${ext}`);
+    path = await saveUpload(req.file, 'payments', `payment_${fee_id}_${ts()}.${ext}`);
   } catch (e) {
     return fail(res, 'Upload failed.');
   }
@@ -476,7 +480,7 @@ exports.uploadGallery = async (req, res) => {
 
   let path;
   try {
-    path = saveUpload(req.file, 'gallery', `gallery_${req.role.toLowerCase()}_${req.uid}_${ts()}.${ext}`);
+    path = await saveUpload(req.file, 'gallery', `gallery_${req.role.toLowerCase()}_${req.uid}_${ts()}.${ext}`);
   } catch (e) {
     return fail(res, 'Upload failed. Check directory permissions.');
   }

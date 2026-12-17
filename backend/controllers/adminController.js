@@ -229,11 +229,15 @@ exports.getRoomsAdmin = async (req, res) => {
 };
 
 // Validates + stores the optional room image. Returns { error } or { path }
-function storeRoomImage(file) {
+async function storeRoomImage(file) {
   if (!hasFile(file)) return { path: null };
   const ext = extOf(file.originalname);
   if (!['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext)) return { error: 'Invalid image format.' };
-  return { path: saveUpload(file, 'rooms', `room_${Math.floor(Date.now() / 1000)}.${ext}`) };
+  try {
+    return { path: await saveUpload(file, 'rooms', `room_${Math.floor(Date.now() / 1000)}.${ext}`) };
+  } catch (err) {
+    return { error: 'Image upload failed. Please try again.' };
+  }
 }
 
 // ============================================
@@ -249,7 +253,7 @@ exports.createRoom = async (req, res) => {
   if (!hostel || !room_no || !capacity)
     return fail(res, 'Hostel, Room No and Capacity are required.');
 
-  const img = storeRoomImage(req.file);
+  const img = await storeRoomImage(req.file);
   if (img.error) return fail(res, img.error);
   const room_image = img.path || str(b.existing_image) || '';
 
@@ -281,7 +285,7 @@ exports.updateRoom = async (req, res) => {
   if (!hostel || !room_no || !capacity)
     return fail(res, 'Hostel, Room No and Capacity are required.');
 
-  const img = storeRoomImage(req.file);
+  const img = await storeRoomImage(req.file);
   if (img.error) return fail(res, img.error);
   const room_image = img.path || str(b.existing_image);
 
@@ -678,7 +682,12 @@ exports.uploadGallery = async (req, res) => {
     return fail(res, 'Invalid image format.');
   if (file.size > 5 * 1024 * 1024) return fail(res, 'File too large. Max 5MB.');
 
-  const path = saveUpload(file, 'gallery', `gallery_admin_${Math.floor(Date.now() / 1000)}.${ext}`);
+  let path;
+  try {
+    path = await saveUpload(file, 'gallery', `gallery_admin_${Math.floor(Date.now() / 1000)}.${ext}`);
+  } catch (err) {
+    return fail(res, 'Photo upload failed. Please try again.');
+  }
   await Gallery.create({
     uploaded_by_id: req.adminId,
     uploaded_by_role: 'Admin',
@@ -734,7 +743,11 @@ exports.updateProfile = async (req, res) => {
     const ext = extOf(req.file.originalname);
     if (!['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) return fail(res, 'Invalid image.');
     if (req.file.size > 2 * 1024 * 1024) return fail(res, 'Image too large. Max size is 2MB.');
-    photo = `data:${req.file.mimetype || 'image/jpeg'};base64,${req.file.buffer.toString('base64')}`;
+    try {
+      photo = await saveUpload(req.file, 'profiles/admin', `admin_${req.adminId}.${ext}`);
+    } catch (err) {
+      return fail(res, 'Photo upload failed. Please try again.');
+    }
   }
 
   const update = { full_name, email, username };

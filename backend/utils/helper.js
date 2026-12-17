@@ -7,6 +7,15 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
+const cloudinary = require('cloudinary').v2;
+
+const cloudinaryConfig = {
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+};
+const cloudinaryConfigured = Object.values(cloudinaryConfig).every(Boolean);
+if (cloudinaryConfigured) cloudinary.config(cloudinaryConfig);
 
 const TIMEZONE = 'Asia/Karachi'; // same timezone as api/config/headers.php
 
@@ -161,8 +170,25 @@ function hasFile(file) {
   return !!(file && file.originalname);
 }
 
-function saveUpload(file, folder, filename) {
+async function saveUpload(file, folder, filename) {
   if (file && file.buffer) {
+    if (cloudinaryConfigured) {
+      const resourceType = extOf(filename) === 'pdf' ? 'raw' : 'image';
+      const uniqueName = `${path.parse(filename).name}_${crypto.randomBytes(4).toString('hex')}`;
+      const publicId = resourceType === 'raw' ? `${uniqueName}.pdf` : uniqueName;
+      return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream({
+          folder: `hostel_db/${folder}`,
+          public_id: publicId,
+          resource_type: resourceType,
+          overwrite: false
+        }, (error, result) => {
+          if (error) return reject(error);
+          resolve(result.secure_url);
+        });
+        stream.end(file.buffer);
+      });
+    }
     const isPdf = extOf(file.originalname) === 'pdf';
     const mime = file.mimetype || (isPdf ? 'application/pdf' : 'image/jpeg');
     return `data:${mime};base64,${file.buffer.toString('base64')}`;
@@ -172,6 +198,17 @@ function saveUpload(file, folder, filename) {
 
 function deleteUpload(relPath) {
   if (!relPath || typeof relPath !== 'string') return;
+  if (cloudinaryConfigured && /^https:\/\/res\.cloudinary\.com\//.test(relPath)) {
+    try {
+      const afterUpload = new URL(relPath).pathname.split('/upload/')[1];
+      if (!afterUpload) return;
+      const withoutVersion = afterUpload.replace(/^v\d+\//, '');
+      const resourceType = new URL(relPath).pathname.includes('/raw/upload/') ? 'raw' : 'image';
+      const publicId = resourceType === 'raw' ? withoutVersion : withoutVersion.replace(/\.[^.]+$/, '');
+      cloudinary.uploader.destroy(publicId, { resource_type: resourceType }).catch(() => {});
+    } catch (e) { /* ignore, same as @unlink() */ }
+    return;
+  }
   const rel = relPath.replace(/^assets\/uploads\//, '');
   const full = path.resolve(UPLOAD_ROOT, rel);
   // never delete anything outside the uploads folder
